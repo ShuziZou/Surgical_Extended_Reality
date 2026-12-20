@@ -1,0 +1,14 @@
+{
+  "thumbs": {},
+  "icons": {
+    "challenge__Non-Invasive Anchoring Constraint": "figs/icons/challenge__Non-Invasive_Anchoring_Constraint.jpg",
+    "challenge__Occluded & Feature-Poor Anatomy": "figs/icons/challenge__Occluded_Feature-Poor_Anatomy.jpg",
+    "challenge__Motion-Induced Misalignment": "figs/icons/challenge__Motion-Induced_Misalignment.jpg",
+    "challenge__Non-Rigid Tissue Deformation": "figs/icons/challenge__Non-Rigid_Tissue_Deformation.jpg",
+    "method__Probe-Based Digitization": "figs/icons/method__Probe-Based_Digitization.jpg",
+    "method__Depth-Based Surface Scanning": "figs/icons/method__Depth-Based_Surface_Scanning.jpg",
+    "method__Manual Alignment": "figs/icons/method__Manual_Alignment.jpg",
+    "method__Marker-Based Tracking": "figs/icons/method__Marker-Based_Tracking.jpg",
+    "method__Biomechanical Modeling": "figs/icons/method__Biomechanical_Modeling.jpg"
+  }
+}
