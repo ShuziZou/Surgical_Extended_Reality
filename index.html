@@ -41,21 +41,15 @@
       radial-gradient(900px 400px at 90% 0%, rgba(13,92,143,.16), transparent 60%),
       linear-gradient(180deg,#ffffff 0%,#f5f7fa 100%);
     border-bottom:1px solid var(--border);
-    padding:30px 20px 24px;
+    padding:28px 20px 22px;
   }
   .hero-inner{max-width:1720px;margin:0 auto;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
-    letter-spacing:.06em;color:var(--primary);
-    background:var(--primary-soft);padding:6px 12px;border-radius:999px;margin-bottom:12px;
-  }
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
   h1{
-    font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-0.02em;font-weight:700;
+    font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-0.02em;font-weight:700;
     background:linear-gradient(90deg,#0f172a,#0d5c8f 60%,#0891b2);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .subtitle{color:var(--text-2);font-size:15px;max-width:900px;margin:0 0 20px;}
+  .subtitle{color:var(--text-2);font-size:15px;max-width:900px;margin:0 0 18px;}
   .stats{display:flex;gap:10px;flex-wrap:wrap;}
   .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;min-width:110px;box-shadow:var(--shadow-sm);}
   .stat .num{font-size:22px;font-weight:700;color:var(--primary);line-height:1;}
@@ -64,14 +58,31 @@
   .layout{
     max-width:1720px;margin:0 auto;padding:18px 20px 60px;
     display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;
+    align-items:start;
   }
   @media (max-width:1000px){
     .layout{grid-template-columns:1fr;padding:16px 14px 40px;}
-    .sidebar{position:static !important;}
+    .sidebar{position:static !important;max-height:none !important;overflow:visible !important;}
   }
 
-  .sidebar{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:14px;}
-  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  /* Independent scrollable sidebar */
+  .sidebar{
+    position:sticky;
+    top:18px;
+    max-height:calc(100vh - 36px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding-right:4px;
+    display:flex;flex-direction:column;gap:14px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--border-strong) transparent;
+  }
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-track{background:transparent;}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:999px;}
+  .sidebar::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;flex-shrink:0;}
   .panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;}
   .panel-title{font-size:14px;font-weight:700;color:var(--text);}
   .panel-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
@@ -186,7 +197,7 @@
   .entry-title a:hover{color:var(--primary);text-decoration-color:var(--primary);}
   .entry-authors{font-size:12.5px;color:var(--text-2);line-height:1.4;}
 
-  /* Strict 3-row hierarchy: Requirement / Methods / Challenges */
+  /* Strict 3-row hierarchy */
   .info-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
   .info-row{
     display:grid;
@@ -273,19 +284,14 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow"><span class="dot"></span> Surgical XR · Literature Review</div>
     <h1>Surgical XR Review Papers</h1>
-    <p class="subtitle">
-      Browse prior work by clinical design requirement.
-      Each row is one <b>paper × design requirement × method.
-     
-    </p>
+    <p class="subtitle">Browse prior work by clinical design requirement. Each row is one paper × design requirement × method.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="panel">
       <div class="panel-head">
         <div>
@@ -356,6 +362,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* =====================================================================
+   0. DEPLOY / EDITOR CONFIG
+   Set showEditorControls to false before deploying to GitHub Pages
+   to hide "Connect figs/ Folder" and "Manage Icons".
+   You can also test via URL: ?edit=0
+   ===================================================================== */
+const CONFIG = {
+  showEditorControls: true
+};
+
 /* =====================================================================
    1. BIBTEX
    ===================================================================== */
@@ -892,7 +908,7 @@ function renderDRTabs(){
 }
 
 /* =====================================================================
-   9. RENDER: CHALLENGE + METHOD LISTS (36px icons)
+   9. RENDER: CHALLENGE + METHOD LISTS
    ===================================================================== */
 function renderChallenges(){
   const el = document.getElementById('challengeList');
@@ -988,7 +1004,7 @@ function renderStatus(){
 }
 
 /* =====================================================================
-   11. RENDER: LIST (3 strict rows + aligned wrap)
+   11. RENDER: LIST
    ===================================================================== */
 function renderList(){
   const el = document.getElementById('list');
@@ -1247,7 +1263,24 @@ function toast(msg){
 }
 
 /* =====================================================================
-   14. RENDER ALL + EVENTS
+   14. EDITOR CONTROLS VISIBILITY
+   ===================================================================== */
+function applyEditorControlsVisibility(){
+  const params = new URLSearchParams(location.search);
+  const show = params.has('edit')
+    ? params.get('edit') !== '0'
+    : CONFIG.showEditorControls;
+
+  const connectBtn = document.getElementById('connectFigsBtn');
+  const manageBtn = document.getElementById('openIconModal');
+  if(!show){
+    if(connectBtn) connectBtn.style.display = 'none';
+    if(manageBtn) manageBtn.style.display = 'none';
+  }
+}
+
+/* =====================================================================
+   15. RENDER ALL + EVENTS
    ===================================================================== */
 function renderAll(){
   renderDRTabs();
@@ -1281,9 +1314,10 @@ document.getElementById('iconModal').addEventListener('click', e=>{
 });
 
 /* =====================================================================
-   15. INIT
+   16. INIT
    ===================================================================== */
 (async function init(){
+  applyEditorControlsVisibility();
   await loadManifestFromFigs();
   renderStats();
   renderAll();
