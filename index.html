@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surgical XR Review Papers</title>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --surface:#ffffff;
+    --surface-2:#eef2f7;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --text:#0f172a;
+    --text-2:#475569;
+    --muted:#94a3b8;
+    --primary:#0d5c8f;
+    --primary-2:#0a4a73;
+    --primary-soft:#e8f2f9;
+    --accent:#0891b2;
+    --dr1:#e07b39; --dr1-bg:#fdf3ea; --dr1-border:#f6d3b8;
+    --dr2:#6b4fd8; --dr2-bg:#f2eefc; --dr2-border:#d8cff5;
+    --dr3:#0d9b6b; --dr3-bg:#e7f7f0; --dr3-border:#b9e6d3;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
+    --shadow-md:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.04);
+    --shadow-lg:0 12px 32px rgba(15,23,42,.12),0 4px 8px rgba(15,23,42,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  .hero{
+    background:
+      radial-gradient(1200px 400px at 10% -10%, rgba(8,145,178,.18), transparent 60%),
+      radial-gradient(900px 400px at 90% 0%, rgba(13,92,143,.16), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%,#f5f7fa 100%);
+    border-bottom:1px solid var(--border);
+    padding:30px 20px 24px;
+  }
+  .hero-inner{max-width:1720px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+    letter-spacing:.06em;color:var(--primary);
+    background:var(--primary-soft);padding:6px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  h1{
+    font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-0.02em;font-weight:700;
+    background:linear-gradient(90deg,#0f172a,#0d5c8f 60%,#0891b2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{color:var(--text-2);font-size:15px;max-width:900px;margin:0 0 20px;}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;min-width:110px;box-shadow:var(--shadow-sm);}
+  .stat .num{font-size:22px;font-weight:700;color:var(--primary);line-height:1;}
+  .stat .lbl{font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:5px;}
+
+  .layout{
+    max-width:1720px;margin:0 auto;padding:18px 20px 60px;
+    display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;
+  }
+  @media (max-width:1000px){
+    .layout{grid-template-columns:1fr;padding:16px 14px 40px;}
+    .sidebar{position:static !important;}
+  }
+
+  .sidebar{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:14px;}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;}
+  .panel-title{font-size:14px;font-weight:700;color:var(--text);}
+  .panel-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .reset-btn{font-size:11px;color:var(--primary);background:transparent;border:1px solid var(--border);border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:600;transition:all .15s ease;}
+  .reset-btn:hover{background:var(--primary-soft);border-color:var(--primary-soft);}
+  .panel-body{padding:4px 12px 14px;}
+
+  .dr-tabs{display:flex;flex-direction:column;gap:6px;}
+  .dr-tab{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:9px 10px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text);text-align:left;transition:all .18s ease;position:relative;overflow:hidden;}
+  .dr-tab:hover{border-color:var(--border-strong);transform:translateY(-1px);}
+  .dr-tab .swatch{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .dr-tab .tab-count{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .dr-tab.active{font-weight:600;box-shadow:var(--shadow-sm);}
+  .dr-tab.active[data-dr="all"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-2);}
+  .dr-tab.active[data-dr="DR1"]{background:var(--dr1-bg);border-color:var(--dr1);color:#a8541d;}
+  .dr-tab.active[data-dr="DR2"]{background:var(--dr2-bg);border-color:var(--dr2);color:#4a34a8;}
+  .dr-tab.active[data-dr="DR3"]{background:var(--dr3-bg);border-color:var(--dr3);color:#076c4a;}
+
+  .filter-group-label{font-size:12px;font-weight:700;color:var(--muted);padding:8px 0 4px;}
+  .filter-item{position:relative;border-radius:10px;margin-bottom:4px;overflow:hidden;}
+  .filter-item label{display:flex;align-items:center;gap:9px;padding:7px 8px;font-size:12.5px;line-height:1.35;cursor:pointer;position:relative;z-index:2;border-radius:10px;transition:background .12s ease;min-height:52px;}
+  .filter-item label:hover{background:var(--surface-2);}
+  .filter-item input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:4px;background:var(--surface);flex-shrink:0;position:relative;cursor:pointer;transition:all .12s ease;}
+  .filter-item input:checked{background:var(--primary);border-color:var(--primary);}
+  .filter-item input:checked::after{content:"";position:absolute;left:3.5px;top:0.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .filter-item .fname{flex:1;color:var(--text);}
+  .filter-item .fcount{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;font-weight:600;}
+  .filter-item .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(8,145,178,.10),rgba(8,145,178,0));z-index:1;border-radius:10px;transition:width .3s ease;}
+  .filter-item[data-dr="DR1"] .bar{background:linear-gradient(90deg,rgba(224,123,57,.14),rgba(224,123,57,0));}
+  .filter-item[data-dr="DR2"] .bar{background:linear-gradient(90deg,rgba(107,79,216,.12),rgba(107,79,216,0));}
+  .filter-item[data-dr="DR3"] .bar{background:linear-gradient(90deg,rgba(13,155,107,.12),rgba(13,155,107,0));}
+
+  .main{min-width:0;}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .search-wrap{position:relative;flex:1;min-width:220px;}
+  .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none;}
+  .search-input{width:100%;padding:11px 14px 11px 36px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:14px;color:var(--text);transition:all .15s ease;box-shadow:var(--shadow-sm);}
+  .search-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(8,145,178,.15);}
+  .status{font-size:13px;color:var(--text-2);white-space:nowrap;}
+  .status b{color:var(--primary);font-weight:700;}
+  .btn-tool{font-size:12px;font-weight:600;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:all .15s ease;white-space:nowrap;}
+  .btn-tool:hover{border-color:var(--border-strong);color:var(--text);}
+  .btn-tool.connected{background:var(--dr3-bg);border-color:var(--dr3-border);color:#076c4a;}
+  .btn-tool svg{width:14px;height:14px;}
+
+  .active-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-2);border:1px solid var(--primary-soft);font-weight:500;}
+  .chip button{background:none;border:none;cursor:pointer;color:var(--primary-2);font-size:14px;line-height:1;padding:0;width:14px;height:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+  .chip button:hover{background:rgba(13,92,143,.15);}
+
+  /* ---------- Horizontal flat list ---------- */
+  .list{display:flex;flex-direction:column;gap:14px;}
+  .entry{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    display:flex;align-items:center;gap:18px;
+    padding:12px 16px 12px 12px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    animation:entryIn .3s ease both;
+  }
+  @keyframes entryIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .entry:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--border-strong);}
+  @media (max-width:820px){
+    .entry{flex-direction:column;align-items:stretch;padding:12px;gap:12px;}
+  }
+
+  /* 2:1 wide thumbnail */
+  .entry-thumb{
+    width:clamp(240px, 26vw, 340px);
+    aspect-ratio: 2 / 1;
+    height:auto;
+    flex-shrink:0;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:repeating-linear-gradient(45deg,#f1f5f9 0 10px,#e9eff6 10px 20px);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;position:relative;overflow:hidden;
+  }
+  @media (max-width:820px){
+    .entry-thumb{width:100%;max-width:420px;align-self:center;}
+  }
+  .entry-thumb .placeholder{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:12px;color:var(--muted);text-align:center;padding:0 16px;user-select:none;
+  }
+  .entry-thumb .placeholder svg{width:26px;height:26px;opacity:.6;}
+  .entry-thumb .placeholder .hint{font-size:10.5px;color:#94a3b8;}
+  .entry-thumb img{
+    width:100%;height:100%;object-fit:contain;display:none;background:#fff;
+  }
+  .entry-thumb.has-img .placeholder{display:none;}
+  .entry-thumb.has-img img{display:block;}
+  .thumb-remove{
+    position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;
+    background:rgba(15,23,42,.72);color:#fff;border:none;cursor:pointer;
+    display:none;align-items:center;justify-content:center;font-size:14px;line-height:1;z-index:2;
+  }
+  .entry-thumb.has-img .thumb-remove{display:flex;}
+  .thumb-remove:hover{background:rgba(220,38,38,.88);}
+
+  .entry-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+
+  .entry-title{font-size:15.5px;font-weight:700;line-height:1.35;margin:0;}
+  .entry-title a{
+    color:var(--text);
+    text-decoration:underline;
+    text-decoration-color:var(--border-strong);
+    text-decoration-thickness:1.5px;
+    text-underline-offset:3px;
+    transition:color .14s ease, text-decoration-color .14s ease;
+  }
+  .entry-title a:hover{color:var(--primary);text-decoration-color:var(--primary);}
+  .entry-authors{font-size:12.5px;color:var(--text-2);line-height:1.4;}
+
+  /* Strict 3-row hierarchy: Requirement / Methods / Challenges */
+  .info-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .info-row{
+    display:grid;
+    grid-template-columns:94px minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+  }
+  .row-label{
+    font-size:12.5px;font-weight:700;color:var(--muted);
+    line-height:1.25;white-space:nowrap;
+  }
+  .row-content{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    min-width:0;
+  }
+  @media (max-width:520px){
+    .info-row{grid-template-columns:84px minmax(0,1fr);gap:6px;}
+    .row-label{font-size:12px;}
+  }
+
+  .dr-badge{font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:6px;border:1px solid;flex-shrink:0;}
+  .dr-badge.DR1{background:var(--dr1-bg);color:#a8541d;border-color:var(--dr1-border);}
+  .dr-badge.DR2{background:var(--dr2-bg);color:#4a34a8;border-color:var(--dr2-border);}
+  .dr-badge.DR3{background:var(--dr3-bg);color:#076c4a;border-color:var(--dr3-border);}
+  .dr-name{font-size:13px;color:var(--text-2);font-weight:500;}
+
+  .method-chip{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:14px;font-weight:600;color:var(--text);
+    background:var(--surface-2);padding:5px 14px 5px 6px;
+    border-radius:11px;border:1px solid var(--border);line-height:1.25;
+    max-width:100%;
+  }
+  .challenge-chip{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:14px;font-weight:600;color:var(--text-2);
+    background:#fff;padding:5px 14px 5px 6px;
+    border-radius:11px;border:1px solid var(--border);line-height:1.25;
+    max-width:100%;
+  }
+  .chip-text{overflow-wrap:anywhere;}
+
+  .icon-slot{
+    width:42px;height:42px;border-radius:9px;
+    background:var(--surface);border:1.5px dashed var(--border-strong);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:700;color:var(--muted);
+    flex-shrink:0;overflow:hidden;
+  }
+  .icon-slot img{width:100%;height:100%;object-fit:contain;display:block;}
+  .icon-slot.has-icon{border-style:solid;border-color:var(--border);background:#fff;padding:3px;}
+
+  .empty{text-align:center;padding:60px 20px;background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius);}
+  .empty .icon{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted);}
+  .empty h3{margin:0 0 6px;font-size:15px;color:var(--text);}
+  .empty p{margin:0;font-size:13px;color:var(--muted);}
+
+  /* ---------- Icon modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);z-index:900;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-lg);max-width:1100px;width:100%;padding:24px;}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .modal-head h2{margin:0;font-size:18px;}
+  .modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted);line-height:1;}
+  .modal-close:hover{color:var(--text);}
+  .icon-section{margin-bottom:22px;}
+  .icon-section h3{font-size:14px;color:var(--text-2);margin:0 0 10px;}
+  .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+  .icon-card{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface);}
+  .icon-card .name{font-size:12px;font-weight:600;line-height:1.3;color:var(--text);}
+  .icon-card .upload-area{width:100%;height:100px;border:1.5px dashed var(--border-strong);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--surface-2);overflow:hidden;position:relative;padding:6px;}
+  .icon-card .upload-area img{width:100%;height:100%;object-fit:contain;display:none;}
+  .icon-card .upload-area.has-img img{display:block;}
+  .icon-card .upload-area.has-img .ph{display:none;}
+  .icon-card .upload-area .ph{font-size:11px;color:var(--muted);text-align:center;padding:0 6px;}
+  .icon-card .remove-icon{font-size:11px;color:#dc2626;background:none;border:none;cursor:pointer;padding:0;align-self:flex-start;display:none;}
+  .icon-card.has-img .remove-icon{display:inline;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;box-shadow:var(--shadow-lg);z-index:1000;opacity:0;transition:all .25s ease;pointer-events:none;max-width:90vw;text-align:center;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> Surgical XR · Literature Review</div>
+    <h1>Surgical XR Review Papers</h1>
+    <p class="subtitle">
+      Browse prior work by clinical design requirement.
+      Each row is one <b>paper × design requirement × method.
+     
+    </p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Design Requirement</div>
+          <div class="panel-sub">Filter by clinical requirement</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="dr-tabs" id="drTabs"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Challenges</div>
+          <div class="panel-sub">Multi-select · empty = all</div>
+        </div>
+        <button class="reset-btn" id="resetChallenges">Clear</button>
+      </div>
+      <div class="panel-body" id="challengeList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Methods</div>
+          <div class="panel-sub">Multi-select · empty = all</div>
+        </div>
+        <button class="reset-btn" id="resetMethods">Clear</button>
+      </div>
+      <div class="panel-body" id="methodList"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search title, author, method, challenge…" autocomplete="off">
+      </div>
+      <button class="btn-tool" id="connectFigsBtn" title="Select your local figs/ folder to write images directly for GitHub Pages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        <span id="connectFigsLabel">Connect figs/ Folder</span>
+      </button>
+      <button class="btn-tool" id="openIconModal">Manage Icons</button>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<!-- Icon modal -->
+<div class="modal-overlay" id="iconModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Manage Icons</h2>
+      <button class="modal-close" id="closeIconModal">×</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">
+      Upload each challenge and method icon once. If <b>figs/</b> is connected, icons are saved to <b>figs/icons/</b> and registered in <b>figs/manifest.json</b>.
+    </p>
+    <div id="iconModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   1. BIBTEX
+   ===================================================================== */
+const BIB_SOURCE = String.raw`
+@INPROCEEDINGS{Bichlmeier:2007:CAM,
+  author={Bichlmeier, Christoph and Wimmer, Felix and Heining, Sandro Michael and Navab, Nassir},
+  title={Contextual Anatomic Mimesis Hybrid In-Situ Visualization Method for Improving Multi-Sensory Depth Perception in Medical Augmented Reality},
+  year={2007}, longdoi={10.1109/ISMAR.2007.4538837}}
+@INPROCEEDINGS{Lerotic:2007:PSB,
+  author={Lerotic, Mirna and Chung, Adrian J. and Mylonas, George and Yang, Guang-Zhong},
+  title={pq-Space Based Non-Photorealistic Rendering for Augmented Reality},
+  year={2007}, longdoi={10.1007/978-3-540-75759-7_13}}
+@ARTICLE{Jalan:2024:TOS,
+  author={Jalan, Priyansh and Li, Xuyu and Dingliana, John},
+  title={Towards Optimizing Spatial Perception of Embedded-Object Visualizations in Optical See-Through Mixed Reality},
+  year={2024}, longdoi={10.1145/3675231.3678874}}
+@ARTICLE{Liebmann:2019:PSN,
+  author={Liebmann, Florentin and Roner, Simon and von Atzigen, Marco and Scaramuzza, Davide and Sutter, Reto and Snedeker, Jess and Farshad, Mazda and F{\"u}rnstahl, Philipp},
+  title={Pedicle Screw Navigation Using Surface Digitization on the Microsoft HoloLens},
+  year={2019}, longdoi={10.1007/s11548-019-01973-7}}
+@ARTICLE{Edgcumbe:2025:ISG,
+  author={Edgcumbe, Philip M. and Jiang, Tony and Ho, Joshua F. and Martin, Michael L. and Stein, Michael J. and Isaac, Kathryn V.},
+  title={Intraoperative Surgical Guidance for DIEP Flap Harvest Using Augmented Reality},
+  year={2025}, longdoi={10.1097/PRS.0000000000011863}}
+@INPROCEEDINGS{Gsaxner:2019:MIF,
+  author={Gsaxner, Christina and Pepe, Antonio and Wallner, J{\"u}rgen and Schmalstieg, Dieter and Egger, Jan},
+  title={Markerless Image-to-Face Registration for Untethered Augmented Reality in Head and Neck Surgery},
+  year={2019}, longdoi={10.1007/978-3-030-32254-0_27}}
+@ARTICLE{Hein:2021:TMS,
+  author={Hein, Jonas and Seibold, Matthias and Bogo, Federica and Farshad, Mazda and Pollefeys, Marc and F{\"u}rnstahl, Philipp and Navab, Nassir},
+  title={Towards Markerless Surgical Tool and Hand Pose Estimation},
+  year={2021}, longdoi={10.1007/s11548-021-02369-2}}
+@ARTICLE{Hein:2025:NGS,
+  author={Hein, Jonas and Cavalcanti, Nicola and Suter, Daniel and Zingg, Lukas and Carrillo, Fabio and Calvet, Lilian and Farshad, Mazda and Navab, Nassir and Pollefeys, Marc and F{\"u}rnstahl, Philipp},
+  title={Next-Generation Surgical Navigation: Marker-Less Multi-View 6DoF Pose Estimation of Surgical Instruments},
+  year={2025}, longdoi={10.1016/j.media.2025.103613}}
+@INPROCEEDINGS{Jalan:2023:IXR,
+  author={Jalan, Priyansh and Dingliana, John},
+  title={Interactive X-Ray Vision Mediated Reality},
+  year={2023}, longdoi={10.2312/egve.20231340}}
+@ARTICLE{Heinrich:2019:CPA,
+  author={Heinrich, Florian and Joeres, Fabian and Lawonn, Kai and Hansen, Christian},
+  title={Comparison of Projective Augmented Reality Concepts to Support Medical Needle Insertion},
+  year={2019}, longdoi={10.1109/TVCG.2019.2903942}}
+@ARTICLE{MartinGomez:2024:STT,
+  author={Martin-Gomez, Alejandro and Li, Haowei and Song, Tianyu and Yang, Sheng and Wang, Guangzhi and Ding, Hui and Navab, Nassir and Zhao, Zhe and Armand, Mehran},
+  title={STTAR: Surgical Tool Tracking Using Off-the-Shelf Augmented Reality Head-Mounted Displays},
+  year={2024}, longdoi={10.1109/TVCG.2023.3238309}}
+@ARTICLE{Lin:2018:HAG,
+  author={Lin, Michael A. and Siu, Alexa F. and Bae, Jung Hwa and Cutkosky, Mark R. and Daniel, Bruce L.},
+  title={HoloNeedle: Augmented Reality Guidance System for Needle Placement Investigating the Advantages of Three-Dimensional Needle Shape Reconstruction},
+  year={2018}, longdoi={10.1109/LRA.2018.2863381}}
+@ARTICLE{Heinrich:2020:CAR,
+  author={Heinrich, Florian and Schwenderling, Luisa and Joeres, Fabian and Lawonn, Kai and Hansen, Christian},
+  title={Comparison of Augmented Reality Display Techniques to Support Medical Needle Insertion},
+  year={2020}, longdoi={10.1109/TVCG.2020.3023637}}
+@INPROCEEDINGS{Kalkofen:2007:IFC,
+  author={Kalkofen, Denis and Mendez, Erick and Schmalstieg, Dieter},
+  title={Interactive Focus and Context Visualization for Augmented Reality},
+  year={2007}, longdoi={10.1109/ISMAR.2007.4538846}}
+@ARTICLE{Bichlmeier:2009:TVM,
+  author={Bichlmeier, Christoph and Heining, Sandro Michael and Feuerstein, Marco and Navab, Nassir},
+  title={The Virtual Mirror: A New Interaction Paradigm for Augmented Reality Environments},
+  year={2009}, longdoi={10.1109/TMI.2009.2018622}}
+@ARTICLE{Hansen:2010:IVP,
+  author={Hansen, Christian and Wieferich, Jan and Ritter, Felix and Rieder, Christian and Peitgen, Heinz-Otto},
+  title={Illustrative Visualization of 3D Planning Models for Augmented Reality in Liver Surgery},
+  year={2010}, longdoi={10.1007/s11548-009-0365-3}}
+@INPROCEEDINGS{Gsaxner:2021:IOI,
+  author={Gsaxner, Christina and Li, Jianning and Pepe, Antonio and Schmalstieg, Dieter and Egger, Jan},
+  title={Inside-Out Instrument Tracking for Surgical Navigation in Augmented Reality},
+  year={2021}, longdoi={10.1145/3489849.3489863}}
+@ARTICLE{Glas:2021:ARV,
+  author={Glas, Haye H. and Kraeima, Joep and van Ooijen, Peter M. A. and Spijkervet, Frederik K. L. and Yu, Lingyun and Witjes, Max J. H.},
+  title={Augmented Reality Visualization for Image-Guided Surgery: A Validation Study Using a Three-Dimensional Printed Phantom},
+  year={2021}, longdoi={10.1016/j.joms.2021.04.001}}
+@INPROCEEDINGS{Fischer:2025:ASN,
+  author={Fischer, Marc J. and Potts, Jeffrey and Urreola, Gabriel and Jones, Dax and Palmisciano, Paolo and Strong, E. Bradley and Cord, Branden and Hernandez, Andrew D. and Sharma, Julia D. and Strong, E. Brandon},
+  title={AR Surgical Navigation with Surface Tracing: Comparing In-Situ Visualization with Tool-Tracking Guidance for Neurosurgical Applications},
+  year={2025}, longdoi={10.1109/ISMAR67309.2025.00123}}
+@ARTICLE{Yang:2026:EED,
+  author={Yang, Yue and Leuze, Christoph and Hargreaves, Brian and Daniel, Bruce and Baik, Fred M.},
+  title={EasyREG: Easy Depth-Based Markerless Registration and Tracking Using Augmented Reality Device for Surgical Guidance},
+  year={2026}, longdoi={10.1109/TVCG.2026.3680634}}
+@ARTICLE{Eom:2025:ARC,
+  author={Eom, Sangjun and Kim, Seijung and Jackson, Joshua and Sykes, David and Rahimpour, Shervin and Gorlatova, Maria},
+  title={Augmented Reality-Based Contextual Guidance Through Surgical Tool Tracking in Neurosurgery},
+  year={2025}, longdoi={10.1109/TVCG.2024.3390680}}
+@ARTICLE{Li:2025:ESG,
+  author={Li, Haowei and Yan, Wentao and Liu, Dong and Qian, Long and Yang, Yihao and Liu, Yu and Zhao, Zhe and Ding, Hui and Wang, Guangzhi},
+  title={EVD Surgical Guidance With Retro-Reflective Tool Tracking and Spatial Reconstruction Using Head-Mounted Augmented Reality Device},
+  year={2025}, longdoi={10.1109/TVCG.2024.3518258}}
+@ARTICLE{Si:2018:MRG,
+  author={Si, Weixin and Liao, Xiangyun and Qian, Yinling and Wang, Qiong},
+  title={Mixed Reality Guided Radiofrequency Needle Placement: A Pilot Study},
+  year={2018}, longdoi={10.1109/ACCESS.2018.2843378}}
+@ARTICLE{Gadodia:2024:EAR,
+  author={Gadodia, Gaurav and Evans, Michael and Weunski, Crew and Ho, Amy and Cargill, Adam and Martin, Charles},
+  title={Evaluation of an Augmented Reality Navigational Guidance Platform for Percutaneous Procedures in a Cadaver Model},
+  year={2024}, longdoi={10.1117/1.JMI.11.6.062602}}
+@ARTICLE{SalazarCarrasco:2025:SAU,
+  author={Salazar Carrasco, Luc{\'i}a and S{\'a}nchez-Varo, Ignacio and Caballero Jorna, Daniel and Iribar-Zabala, Amaia and Bertelsen-Simonetti, {\'A}lvaro and S{\'a}nchez-Margallo, Juan A. and S{\'a}nchez-Margallo, Francisco M.},
+  title={System for Assistance in Ultrasound-Guided Percutaneous Hepatic Interventions Using Augmented Reality: First Steps},
+  year={2025}, longdoi={10.1049/htl2.12110}}
+@ARTICLE{Ma:2017:ARS,
+  author={Ma, Longfei and Zhao, Zhe and Chen, Fang and Zhang, Boyu and Fu, Ligong and Liao, Hongen},
+  title={Augmented Reality Surgical Navigation with Ultrasound-Assisted Registration for Pedicle Screw Placement: A Pilot Study},
+  year={2017}, longdoi={10.1007/s11548-017-1652-z}}
+@ARTICLE{Fotouhi:2018:P2E,
+  author={Fotouhi, Javad and Alexander, Clayton P. and Unberath, Mathias and Taylor, Giacomo and Lee, Sing Chun and Fuerst, Bernhard and Johnson, Alex and Osgood, Greg M. and Taylor, Russell H. and Khanuja, Harpal and Armand, Mehran and Navab, Nassir},
+  title={Plan in 2-D, Execute in 3-D: An Augmented Reality Solution for Cup Placement in Total Hip Arthroplasty},
+  year={2018}, longdoi={10.1117/1.JMI.5.2.021205}}
+@ARTICLE{Katic:2013:CAR,
+  author={Kati{\'c}, Darko and Wekerle, Anna-Laura and G{\"o}rtler, Jochen and Spengler, Patrick and Bodenstedt, Sebastian and R{\"o}hl, Sebastian and Suwelack, Stefan and Kenngott, Hannes G{\"o}tz and Wagner, Martin and M{\"u}ller-Stich, Beat Peter and Dillmann, R{\"u}diger and Speidel, Stefanie},
+  title={Context-Aware Augmented Reality in Laparoscopic Surgery},
+  year={2013}, longdoi={10.1016/j.compmedimag.2013.03.003}}
+@ARTICLE{Golse:2021:ARD,
+  author={Golse, Nicolas and Petit, Antoine and Lewin, Ma{\"i}t{\'e} and Vibert, Eric and Cotin, St{\'e}phane},
+  title={Augmented Reality During Open Liver Surgery Using a Markerless Non-Rigid Registration System},
+  year={2021}, longdoi={10.1007/s11605-020-04519-4}}
+@ARTICLE{Heining:2024:ARB,
+  author={Heining, Sandro-Michael and Raykov, Vladislav and Wolff, Oliver and Alkadhi, Hatem and Pape, Hans-Christoph and Wanner, Guido A.},
+  title={Augmented Reality-Based Surgical Navigation of Pelvic Screw Placement: An Ex-Vivo Experimental Feasibility Study},
+  year={2024}, longdoi={10.1186/s13037-023-00385-6}}
+@ARTICLE{Pratt:2018:THL,
+  author={Pratt, Philip and Ives, Matthew and Lawton, Graham and Simmons, Jonathan and Radev, Nasko and Spyropoulou, Liana and Amiras, Dimitri},
+  title={Through the HoloLens looking glass: augmented reality for extremity reconstruction surgery using 3D vascular models with perforating vessels},
+  year={2018}, longdoi={10.1186/s41747-017-0033-2}}
+@ARTICLE{Mewes:2018:CAR,
+  author={Mewes, Andr{\'e} and Heinrich, Florian and Hensen, Bennet and Wacker, Frank and Lawonn, Kai and Hansen, Christian},
+  title={Concepts for augmented reality visualisation to support needle guidance inside the MRI},
+  year={2018}, longdoi={10.1049/htl.2018.5076}}
+@ARTICLE{Zou:2026:VCI,
+  author={Zou, Xinrui and Liu, Mingxu and Jones, Thomas T. and Millan, Braden and Gurram, Sandeep and Pinto, Peter A. and Freidlin, Raisa Z. and Martin-Gomez, Alejandro},
+  title={Visual Cue Interactions in AR-Guided Needle Insertion: A Prostate Biopsy-Inspired Phantom Study},
+  year={2026}, longdoi={10.1109/TVCG.2026.3747446}}
+`;
+
+function parseBib(text){
+  const out = {};
+  for (const raw of text.split('@').slice(1)){
+    const block = raw.replace(/\s+/g,' ');
+    const keyMatch = block.match(/^[A-Za-z]+\{([^,]+),/);
+    if(!keyMatch) continue;
+    const key = keyMatch[1].trim();
+    const title = (block.match(/\btitle\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)||[])[1] || key;
+    const author = (block.match(/\bauthor\s*=\s*\{([^}]+)\}/)||[])[1] || '';
+    const year = (block.match(/\byear\s*=\s*\{([^}]+)\}/)||[])[1] || '';
+    const longdoi = (block.match(/longdoi\s*=\s*\{([^}]+)\}/)||[])[1];
+    const doi = longdoi || (block.match(/\bdoi\s*=\s*\{([^}]+)\}/)||[])[1] || null;
+    out[key] = { key, title: cleanTitle(title), authors: parseAuthors(author), year, doi, doiUrl: doi ? 'https://doi.org/'+doi : null };
+  }
+  return out;
+}
+function cleanTitle(t){return t.replace(/[{}]/g,'').replace(/\s+/g,' ').trim();}
+function parseAuthors(a){
+  const parts = a.split(/\s+and\s+/).map(s=>s.trim()).filter(Boolean);
+  return parts.map(p=>{
+    const clean = p.replace(/[{}]/g,'');
+    if(clean.includes(',')){ const [last, first] = clean.split(',').map(s=>s.trim()); return (first ? first+' ' : '')+last; }
+    return clean;
+  });
+}
+const BIB = parseBib(BIB_SOURCE);
+
+/* =====================================================================
+   2. DRS
+   ===================================================================== */
+const DRS = {
+  DR1: {
+    label:'Spatial Alignment', short:'DR1',
+    challenges:[
+      { name:'Non-Invasive Anchoring Constraint', methods:['Probe-Based Digitization','Depth-Based Surface Scanning'] },
+      { name:'Occluded & Feature-Poor Anatomy', methods:['Depth-Based Surface Scanning','Manual Alignment','Marker-Based Tracking'] },
+      { name:'Motion-Induced Misalignment', methods:['Marker-Based Tracking'] },
+      { name:'Non-Rigid Tissue Deformation', methods:['Biomechanical Modeling'] }
+    ],
+    methods:{
+      'Probe-Based Digitization':['Liebmann:2019:PSN','Fischer:2025:ASN'],
+      'Depth-Based Surface Scanning':['Gsaxner:2019:MIF','Li:2025:ESG','Yang:2026:EED'],
+      'Manual Alignment':['Pratt:2018:THL'],
+      'Marker-Based Tracking':['Ma:2017:ARS','Fotouhi:2018:P2E','Gadodia:2024:EAR','Edgcumbe:2025:ISG','Eom:2025:ARC','Li:2025:ESG'],
+      'Biomechanical Modeling':['Si:2018:MRG','Golse:2021:ARD']
+    }
+  },
+  DR2: {
+    label:'Subsurface Visualization', short:'DR2',
+    challenges:[
+      { name:'Floating Overlay Artifacts', methods:['Cutaway Windows','Transparency Rendering','Illustrative Rendering'] },
+      { name:'Visual Occlusion', methods:['Illustrative Rendering','Visibility Management','Additional Views'] },
+      { name:'Depth and Angle Ambiguity', methods:['Additional Views','Metric Visual Aids'] }
+    ],
+    methods:{
+      'Cutaway Windows':['Bichlmeier:2007:CAM','Kalkofen:2007:IFC','Zou:2026:VCI'],
+      'Transparency Rendering':['Jalan:2023:IXR','Jalan:2024:TOS'],
+      'Illustrative Rendering':['Lerotic:2007:PSB','Hansen:2010:IVP','Jalan:2024:TOS'],
+      'Visibility Management':['Kalkofen:2007:IFC','Katic:2013:CAR','Glas:2021:ARV','Eom:2025:ARC'],
+      'Additional Views':['Bichlmeier:2009:TVM','Gadodia:2024:EAR'],
+      'Metric Visual Aids':['Heinrich:2019:CPA','Mewes:2018:CAR','Heinrich:2020:CAR','Eom:2025:ARC','Fischer:2025:ASN']
+    }
+  },
+  DR3: {
+    label:'Instrument Guidance', short:'DR3',
+    challenges:[
+      { name:'Optical Occlusion', methods:['Marker Tracking','Markerless Vision Tracking'] },
+      { name:'Extra Burden from Markers', methods:['Markerless Vision Tracking'] },
+      { name:'Subsurface Tip Occlusion and Deflection', methods:['Tip Estimation','Electromagnetic Tracking','Fiber-Optic Shape Sensing'] }
+    ],
+    methods:{
+      'Marker Tracking':['Gsaxner:2021:IOI','MartinGomez:2024:STT','Heining:2024:ARB','Fischer:2025:ASN'],
+      'Markerless Vision Tracking':['Hein:2021:TMS','Hein:2025:NGS'],
+      'Tip Estimation':['Si:2018:MRG','Eom:2025:ARC','Fischer:2025:ASN'],
+      'Electromagnetic Tracking':['Gadodia:2024:EAR','SalazarCarrasco:2025:SAU'],
+      'Fiber-Optic Shape Sensing':['Lin:2018:HAG']
+    }
+  }
+};
+
+/* =====================================================================
+   3. ENTRIES
+   ===================================================================== */
+const ENTRIES = [];
+for (const [drId, dr] of Object.entries(DRS)){
+  for (const [methodName, keys] of Object.entries(dr.methods)){
+    const challenges = dr.challenges.filter(ch => ch.methods.includes(methodName)).map(ch => ch.name);
+    for (const key of keys){
+      if(!BIB[key]) continue;
+      ENTRIES.push({ id:`${key}__${drId}__${methodName}`, paperKey:key, drId, methodName, challenges });
+    }
+  }
+}
+
+/* =====================================================================
+   4. STORAGE + FIGS WORKFLOW
+   ===================================================================== */
+const THUMB_KEY = 'sxr_entry_thumbs_v3';
+const ICON_KEY = 'sxr_icons_v2';
+let thumbStore = {}, iconStore = {};
+try{ thumbStore = JSON.parse(localStorage.getItem(THUMB_KEY)||'{}'); }catch(e){}
+try{ iconStore = JSON.parse(localStorage.getItem(ICON_KEY)||'{}'); }catch(e){}
+
+let figsDirHandle = null;
+
+function persistThumbs(){
+  try{ localStorage.setItem(THUMB_KEY, JSON.stringify(thumbStore)); }
+  catch(e){}
+}
+function persistIcons(){
+  try{ localStorage.setItem(ICON_KEY, JSON.stringify(iconStore)); }
+  catch(e){}
+}
+
+function safeId(str){
+  return String(str).replace(/[^a-zA-Z0-9._-]+/g,'_').replace(/^_+|_+$/g,'');
+}
+
+function dataUrlToBlob(dataUrl){
+  const [header, b64] = dataUrl.split(',');
+  const mime = (header.match(/:(.*?);/)||[])[1] || 'image/jpeg';
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], { type:mime });
+}
+
+async function writeFileToFigs(subpath, blob){
+  if(!figsDirHandle) return false;
+  const parts = subpath.split('/').filter(Boolean);
+  let dir = figsDirHandle;
+  for(let i=0;i<parts.length-1;i++){
+    dir = await dir.getDirectoryHandle(parts[i], { create:true });
+  }
+  const fh = await dir.getFileHandle(parts[parts.length-1], { create:true });
+  const w = await fh.createWritable();
+  await w.write(blob);
+  await w.close();
+  return true;
+}
+
+async function writeManifestToFigs(){
+  if(!figsDirHandle) return;
+  const thumbs = {}, icons = {};
+  for(const [k,v] of Object.entries(thumbStore)){
+    if(typeof v === 'string' && v.startsWith('figs/')) thumbs[k] = v;
+  }
+  for(const [k,v] of Object.entries(iconStore)){
+    if(typeof v === 'string' && v.startsWith('figs/')) icons[k] = v;
+  }
+  const manifest = { thumbs, icons };
+  const blob = new Blob([JSON.stringify(manifest, null, 2)], { type:'application/json' });
+  await writeFileToFigs('manifest.json', blob);
+}
+
+async function syncLocalDataUrlsToFigs(){
+  if(!figsDirHandle) return;
+  let changed = false;
+
+  for(const [id, val] of Object.entries(thumbStore)){
+    if(typeof val === 'string' && val.startsWith('data:')){
+      const fname = safeId(id) + '.jpg';
+      await writeFileToFigs(fname, dataUrlToBlob(val));
+      thumbStore[id] = 'figs/' + fname;
+      changed = true;
+    }
+  }
+  for(const [key, val] of Object.entries(iconStore)){
+    if(typeof val === 'string' && val.startsWith('data:')){
+      const fname = safeId(key) + '.jpg';
+      await writeFileToFigs('icons/' + fname, dataUrlToBlob(val));
+      iconStore[key] = 'figs/icons/' + fname;
+      changed = true;
+    }
+  }
+  if(changed){
+    persistThumbs(); persistIcons();
+    await writeManifestToFigs();
+  }
+}
+
+function blobToDataURL(file){
+  return new Promise((resolve, reject)=>{
+    const r = new FileReader();
+    r.onload = e=>resolve(e.target.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function compress(dataUrl, maxW=1000, quality=.88){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const scale = Math.min(1, maxW / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width*scale));
+      c.height = Math.max(1, Math.round(img.height*scale));
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = ()=>resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+async function loadManifestFromFigs(){
+  try{
+    const res = await fetch('figs/manifest.json', { cache:'no-store' });
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data.thumbs){
+      for(const [k,v] of Object.entries(data.thumbs)){
+        if(!thumbStore[k] || String(thumbStore[k]).startsWith('data:')){
+          thumbStore[k] = v;
+        }
+      }
+    }
+    if(data.icons){
+      for(const [k,v] of Object.entries(data.icons)){
+        if(!iconStore[k] || String(iconStore[k]).startsWith('data:')){
+          iconStore[k] = v;
+        }
+      }
+    }
+    persistThumbs(); persistIcons();
+  }catch(e){}
+}
+
+function imageExists(url){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.onload = ()=>resolve(true);
+    img.onerror = ()=>resolve(false);
+    img.src = url;
+  });
+}
+
+let figsProbeDone = false;
+async function probeMissingAssetsInFigs(){
+  const tasks = [];
+  for(const e of ENTRIES){
+    if(thumbStore[e.id]) continue;
+    tasks.push((async()=>{
+      const base = 'figs/' + safeId(e.id);
+      for(const ext of ['.jpg','.png','.jpeg','.webp']){
+        if(await imageExists(base + ext)){
+          thumbStore[e.id] = base + ext;
+          break;
+        }
+      }
+    })());
+  }
+  const iconKeys = new Set();
+  for(const dr of Object.values(DRS)){
+    dr.challenges.forEach(ch=>iconKeys.add('challenge__'+ch.name));
+    Object.keys(dr.methods).forEach(m=>iconKeys.add('method__'+m));
+  }
+  for(const key of iconKeys){
+    if(iconStore[key]) continue;
+    tasks.push((async()=>{
+      const base = 'figs/icons/' + safeId(key);
+      for(const ext of ['.jpg','.png','.svg','.webp']){
+        if(await imageExists(base + ext)){
+          iconStore[key] = base + ext;
+          break;
+        }
+      }
+    })());
+  }
+  await Promise.all(tasks);
+  figsProbeDone = true;
+  persistThumbs(); persistIcons();
+  renderAll();
+}
+
+async function connectFigsFolder(){
+  if(!window.showDirectoryPicker){
+    toast('Folder writing requires Chrome/Edge on localhost or HTTPS. Images will stay in browser storage.');
+    return;
+  }
+  try{
+    const handle = await window.showDirectoryPicker({ mode:'readwrite', id:'figs' });
+    figsDirHandle = handle;
+    document.getElementById('connectFigsLabel').textContent =
+      handle.name === 'figs' ? 'figs/ Connected' : (handle.name + '/ Connected');
+    document.getElementById('connectFigsBtn').classList.add('connected');
+    if(handle.name !== 'figs'){
+      toast('Tip: selected folder is "'+handle.name+'". Relative paths assume it is named figs/.');
+    } else {
+      toast('Connected to figs/ — new uploads will be saved directly');
+    }
+    await syncLocalDataUrlsToFigs();
+    await writeManifestToFigs();
+    renderAll();
+  }catch(e){
+    if(e && e.name !== 'AbortError') toast('Could not connect folder: ' + e.message);
+  }
+}
+
+/* =====================================================================
+   5. STATE
+   ===================================================================== */
+const state = { dr:'all', challenges:new Set(), methods:new Set(), search:'' };
+
+function getChallengeCounts(drId){
+  const counts = {};
+  for (const [id, dr] of Object.entries(DRS)){
+    if(drId !== 'all' && id !== drId) continue;
+    for (const ch of dr.challenges){
+      counts[ch.name] = (counts[ch.name]||0) + ENTRIES.filter(e=>e.drId===id && e.challenges.includes(ch.name)).length;
+    }
+  }
+  return counts;
+}
+function getMethodCounts(drId){
+  const counts = {};
+  for (const [id, dr] of Object.entries(DRS)){
+    if(drId !== 'all' && id !== drId) continue;
+    for (const m of Object.keys(dr.methods)){
+      counts[m] = (counts[m]||0) + ENTRIES.filter(e=>e.drId===id && e.methodName===m).length;
+    }
+  }
+  return counts;
+}
+
+function filterEntries(){
+  let list = ENTRIES.slice();
+  if(state.dr !== 'all') list = list.filter(e=>e.drId===state.dr);
+  if(state.challenges.size) list = list.filter(e=>e.challenges.some(c=>state.challenges.has(c)));
+  if(state.methods.size) list = list.filter(e=>state.methods.has(e.methodName));
+  if(state.search.trim()){
+    const q = state.search.trim().toLowerCase();
+    list = list.filter(e=>{
+      const b = BIB[e.paperKey];
+      const hay = (b.title+' '+b.authors.join(' ')+' '+e.methodName+' '+e.challenges.join(' ')+' '+e.drId).toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  list.sort((a,b)=>{
+    const ya = parseInt(BIB[a.paperKey].year)||0, yb = parseInt(BIB[b.paperKey].year)||0;
+    if(ya!==yb) return yb-ya;
+    return a.id.localeCompare(b.id);
+  });
+  return list;
+}
+
+/* =====================================================================
+   6. ICON HELPERS
+   ===================================================================== */
+function iconHTML(type, name, size){
+  const key = `${type}__${name}`;
+  const data = iconStore[key];
+  if(data){
+    return `<span class="icon-slot has-icon" style="width:${size}px;height:${size}px;"><img src="${escapeAttr(data)}" alt=""></span>`;
+  }
+  return `<span class="icon-slot" style="width:${size}px;height:${size}px;">?</span>`;
+}
+
+/* =====================================================================
+   7. RENDER: STATS
+   ===================================================================== */
+function renderStats(){
+  const nPapers = new Set(ENTRIES.map(e=>e.paperKey)).size;
+  const nEntries = ENTRIES.length;
+  const nCh = Object.values(DRS).reduce((s,d)=>s+d.challenges.length,0);
+  const nM = Object.values(DRS).reduce((s,d)=>s+Object.keys(d.methods).length,0);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="num">${nPapers}</div><div class="lbl">Papers</div></div>
+    <div class="stat"><div class="num">${nEntries}</div><div class="lbl">Rows</div></div>
+    <div class="stat"><div class="num">${nCh}</div><div class="lbl">Challenges</div></div>
+    <div class="stat"><div class="num">${nM}</div><div class="lbl">Methods</div></div>
+  `;
+}
+
+/* =====================================================================
+   8. RENDER: DR TABS
+   ===================================================================== */
+function renderDRTabs(){
+  const el = document.getElementById('drTabs');
+  const tabs = [{id:'all',label:'All Requirements',swatch:'var(--primary)'}];
+  for(const [id,dr] of Object.entries(DRS)) tabs.push({id,label:`${dr.short} · ${dr.label}`,swatch:`var(--${id.toLowerCase()})`});
+  el.innerHTML = '';
+  for(const t of tabs){
+    const count = t.id==='all' ? ENTRIES.length : ENTRIES.filter(e=>e.drId===t.id).length;
+    const btn = document.createElement('button');
+    btn.className = 'dr-tab' + (state.dr===t.id?' active':'');
+    btn.dataset.dr = t.id;
+    btn.innerHTML = `<span class="swatch" style="background:${t.swatch}"></span><span>${t.label}</span><span class="tab-count">${count}</span>`;
+    btn.onclick = ()=>{ state.dr=t.id; state.challenges.clear(); state.methods.clear(); renderAll(); };
+    el.appendChild(btn);
+  }
+}
+
+/* =====================================================================
+   9. RENDER: CHALLENGE + METHOD LISTS (36px icons)
+   ===================================================================== */
+function renderChallenges(){
+  const el = document.getElementById('challengeList');
+  const counts = getChallengeCounts(state.dr);
+  const grouped = {};
+  for(const [id,dr] of Object.entries(DRS)){
+    if(state.dr!=='all' && id!==state.dr) continue;
+    for(const ch of dr.challenges) (grouped[id]=grouped[id]||[]).push(ch.name);
+  }
+  const maxC = Math.max(...Object.values(counts),1);
+  let html = '';
+  for(const [id,list] of Object.entries(grouped)){
+    if(state.dr==='all') html += `<div class="filter-group-label" style="color:var(--${id.toLowerCase()})">${DRS[id].short} · ${DRS[id].label}</div>`;
+    for(const name of list){
+      const c = counts[name]||0, pct = Math.round(c/maxC*100);
+      const checked = state.challenges.has(name)?'checked':'';
+      html += `<div class="filter-item" data-dr="${id}">
+        <div class="bar" style="width:${pct}%"></div>
+        <label>
+          <input type="checkbox" data-challenge="${escapeAttr(name)}" ${checked}>
+          ${iconHTML('challenge',name,36)}
+          <span class="fname">${escapeHtml(name)}</span>
+          <span class="fcount">${c}</span>
+        </label>
+      </div>`;
+    }
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('input[data-challenge]').forEach(inp=>{
+    inp.onchange = e=>{
+      const n = e.target.dataset.challenge;
+      e.target.checked ? state.challenges.add(n) : state.challenges.delete(n);
+      renderActiveFilters(); renderList(); renderStatus();
+    };
+  });
+}
+
+function renderMethods(){
+  const el = document.getElementById('methodList');
+  const counts = getMethodCounts(state.dr);
+  const grouped = {};
+  for(const [id,dr] of Object.entries(DRS)){
+    if(state.dr!=='all' && id!==state.dr) continue;
+    for(const m of Object.keys(dr.methods)) (grouped[id]=grouped[id]||[]).push(m);
+  }
+  const maxC = Math.max(...Object.values(counts),1);
+  let html = '';
+  for(const [id,list] of Object.entries(grouped)){
+    if(state.dr==='all') html += `<div class="filter-group-label" style="color:var(--${id.toLowerCase()})">${DRS[id].short} · ${DRS[id].label}</div>`;
+    for(const name of list){
+      const c = counts[name]||0, pct = Math.round(c/maxC*100);
+      const checked = state.methods.has(name)?'checked':'';
+      html += `<div class="filter-item" data-dr="${id}">
+        <div class="bar" style="width:${pct}%"></div>
+        <label>
+          <input type="checkbox" data-method="${escapeAttr(name)}" ${checked}>
+          ${iconHTML('method',name,36)}
+          <span class="fname">${escapeHtml(name)}</span>
+          <span class="fcount">${c}</span>
+        </label>
+      </div>`;
+    }
+  }
+  el.innerHTML = html;
+  el.querySelectorAll('input[data-method]').forEach(inp=>{
+    inp.onchange = e=>{
+      const n = e.target.dataset.method;
+      e.target.checked ? state.methods.add(n) : state.methods.delete(n);
+      renderActiveFilters(); renderList(); renderStatus();
+    };
+  });
+}
+
+/* =====================================================================
+   10. ACTIVE FILTERS + STATUS
+   ===================================================================== */
+function renderActiveFilters(){
+  const el = document.getElementById('activeFilters');
+  const chips = [];
+  if(state.dr!=='all') chips.push({label:`${DRS[state.dr].short} · ${DRS[state.dr].label}`,clear:()=>{state.dr='all';state.challenges.clear();state.methods.clear();renderAll();}});
+  for(const c of state.challenges) chips.push({label:c,clear:()=>{state.challenges.delete(c);renderAll();}});
+  for(const m of state.methods) chips.push({label:m,clear:()=>{state.methods.delete(m);renderAll();}});
+  if(state.search.trim()) chips.push({label:`“${state.search.trim()}”`,clear:()=>{state.search='';document.getElementById('searchInput').value='';renderAll();}});
+  el.innerHTML = chips.map((c,i)=>`<span class="chip">${escapeHtml(c.label)}<button data-chip="${i}">×</button></span>`).join('');
+  el.querySelectorAll('button[data-chip]').forEach(btn=>btn.onclick=()=>chips[+btn.dataset.chip].clear());
+}
+
+function renderStatus(){
+  const visible = filterEntries().length;
+  document.getElementById('status').innerHTML = visible===ENTRIES.length
+    ? `Showing all <b>${ENTRIES.length}</b> rows`
+    : `Showing <b>${visible}</b> of ${ENTRIES.length} rows`;
+}
+
+/* =====================================================================
+   11. RENDER: LIST (3 strict rows + aligned wrap)
+   ===================================================================== */
+function renderList(){
+  const el = document.getElementById('list');
+  const list = filterEntries();
+  if(!list.length){
+    el.innerHTML = `<div class="empty"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></div><h3>No rows match</h3><p>Try clearing a filter or changing your search.</p></div>`;
+    return;
+  }
+  el.innerHTML = '';
+  list.forEach((e,idx)=>{
+    const b = BIB[e.paperKey];
+    const dr = DRS[e.drId];
+    const authorsFull = b.authors.join(', ');
+    const chHtml = e.challenges.map(ch=>`<span class="challenge-chip">${iconHTML('challenge',ch,42)}<span class="chip-text">${escapeHtml(ch)}</span></span>`).join('');
+
+    const titleHtml = b.doiUrl
+      ? `<a href="${escapeAttr(b.doiUrl)}" target="_blank" rel="noopener">${escapeHtml(b.title)}</a>`
+      : escapeHtml(b.title);
+
+    const row = document.createElement('article');
+    row.className = 'entry';
+    row.style.animationDelay = (idx*8)+'ms';
+    row.dataset.id = e.id;
+    row.innerHTML = `
+      <div class="entry-thumb" data-thumb="${escapeAttr(e.id)}">
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>
+          <div>Click to upload 2:1 figure</div>
+          <div class="hint">or Ctrl+V to paste</div>
+        </div>
+        <img alt="">
+        <button class="thumb-remove" title="Remove">×</button>
+        <input type="file" accept="image/*" hidden>
+      </div>
+      <div class="entry-body">
+        <h2 class="entry-title">${titleHtml}</h2>
+        <div class="entry-authors">${escapeHtml(authorsFull)}</div>
+        <div class="info-rows">
+          <div class="info-row">
+            <div class="row-label">Requirement</div>
+            <div class="row-content">
+              <span class="dr-badge ${e.drId}">${dr.short}</span>
+              <span class="dr-name">${dr.label}</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="row-label">Methods</div>
+            <div class="row-content">
+              <span class="method-chip">${iconHTML('method',e.methodName,42)}<span class="chip-text">${escapeHtml(e.methodName)}</span></span>
+            </div>
+          </div>
+          ${chHtml?`
+          <div class="info-row">
+            <div class="row-label">Challenges</div>
+            <div class="row-content">${chHtml}</div>
+          </div>`:''}
+        </div>
+      </div>
+    `;
+    el.appendChild(row);
+
+    const thumb = row.querySelector('.entry-thumb');
+    const img = thumb.querySelector('img');
+    const input = thumb.querySelector('input[type=file]');
+    const removeBtn = thumb.querySelector('.thumb-remove');
+
+    const stored = thumbStore[e.id];
+    if(stored){
+      img.src = stored;
+      thumb.classList.add('has-img');
+    } else if(figsProbeDone){
+      thumb.classList.remove('has-img');
+    } else {
+      probeThumbForRow(thumb, img, e.id);
+    }
+
+    thumb.onclick = ev=>{ if(ev.target===removeBtn) return; input.click(); };
+    input.onchange = ev=>{ if(ev.target.files[0]) loadEntryImage(ev.target.files[0], e.id, thumb); };
+    thumb.addEventListener('paste', ev=>{
+      const items = ev.clipboardData?.items || [];
+      for(const it of items){
+        if(it.type.startsWith('image/')){
+          const f = it.getAsFile();
+          if(f){ loadEntryImage(f, e.id, thumb); ev.preventDefault(); break; }
+        }
+      }
+    });
+    thumb.tabIndex = 0;
+
+    removeBtn.onclick = ev=>{
+      ev.stopPropagation();
+      delete thumbStore[e.id];
+      persistThumbs();
+      thumb.classList.remove('has-img');
+      img.onload = null; img.onerror = null; img.removeAttribute('src');
+      writeManifestToFigs();
+      toast('Image removed from manifest');
+    };
+  });
+}
+
+async function probeThumbForRow(thumbEl, imgEl, id){
+  const base = 'figs/' + safeId(id);
+  const candidates = [base + '.jpg', base + '.png', base + '.jpeg', base + '.webp'];
+  for(const url of candidates){
+    if(await imageExists(url)){
+      imgEl.src = url;
+      thumbEl.classList.add('has-img');
+      return;
+    }
+  }
+}
+
+function loadEntryImage(file, id, thumbEl){
+  blobToDataURL(file).then(async dataUrl=>{
+    const compressed = await compress(dataUrl, 1000, .88);
+    const img = thumbEl.querySelector('img');
+    img.onload = null; img.onerror = null;
+
+    if(figsDirHandle){
+      const fname = safeId(id) + '.jpg';
+      try{
+        await writeFileToFigs(fname, dataUrlToBlob(compressed));
+        thumbStore[id] = 'figs/' + fname;
+        persistThumbs();
+        await writeManifestToFigs();
+        img.src = thumbStore[id] + '?t=' + Date.now();
+        thumbEl.classList.add('has-img');
+        toast('Saved to figs/' + fname);
+      }catch(err){
+        thumbStore[id] = compressed;
+        persistThumbs();
+        img.src = compressed;
+        thumbEl.classList.add('has-img');
+        toast('Write failed; saved in browser instead');
+      }
+    } else {
+      thumbStore[id] = compressed;
+      persistThumbs();
+      img.src = compressed;
+      thumbEl.classList.add('has-img');
+      toast('Saved in browser. Click "Connect figs/ Folder" to write files for GitHub.');
+    }
+  });
+}
+
+/* =====================================================================
+   12. ICON MODAL
+   ===================================================================== */
+function renderIconModal(){
+  const body = document.getElementById('iconModalBody');
+  let html = '';
+  for(const [drId,dr] of Object.entries(DRS)){
+    html += `<div class="icon-section"><h3>${dr.short} · ${dr.label} — Challenges</h3><div class="icon-grid">`;
+    for(const ch of dr.challenges){
+      const key = `challenge__${ch.name}`, data = iconStore[key];
+      html += `<div class="icon-card ${data?'has-img':''}" data-icon-key="${escapeAttr(key)}">
+        <div class="name">${escapeHtml(ch.name)}</div>
+        <div class="upload-area ${data?'has-img':''}"><img src="${data?escapeAttr(data):''}" alt=""><span class="ph">Click / Ctrl+V</span><input type="file" accept="image/*" hidden></div>
+        <button class="remove-icon">Remove</button>
+      </div>`;
+    }
+    html += `</div></div>`;
+    html += `<div class="icon-section"><h3>${dr.short} · ${dr.label} — Methods</h3><div class="icon-grid">`;
+    for(const m of Object.keys(dr.methods)){
+      const key = `method__${m}`, data = iconStore[key];
+      html += `<div class="icon-card ${data?'has-img':''}" data-icon-key="${escapeAttr(key)}">
+        <div class="name">${escapeHtml(m)}</div>
+        <div class="upload-area ${data?'has-img':''}"><img src="${data?escapeAttr(data):''}" alt=""><span class="ph">Click / Ctrl+V</span><input type="file" accept="image/*" hidden></div>
+        <button class="remove-icon">Remove</button>
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+  body.innerHTML = html;
+
+  body.querySelectorAll('.icon-card').forEach(card=>{
+    const key = card.dataset.iconKey;
+    const area = card.querySelector('.upload-area');
+    const input = area.querySelector('input');
+    const img = area.querySelector('img');
+    const remove = card.querySelector('.remove-icon');
+    area.onclick = ()=>input.click();
+    input.onchange = ev=>{ if(ev.target.files[0]) loadIcon(ev.target.files[0], key, card); };
+    area.addEventListener('paste', ev=>{
+      const items = ev.clipboardData?.items || [];
+      for(const it of items){
+        if(it.type.startsWith('image/')){
+          const f = it.getAsFile();
+          if(f){ loadIcon(f, key, card); ev.preventDefault(); break; }
+        }
+      }
+    });
+    area.tabIndex = 0;
+    remove.onclick = ()=>{
+      delete iconStore[key];
+      persistIcons();
+      card.classList.remove('has-img'); area.classList.remove('has-img'); img.removeAttribute('src');
+      writeManifestToFigs();
+      toast('Icon removed');
+      renderAll();
+    };
+  });
+}
+
+function loadIcon(file, key, card){
+  blobToDataURL(file).then(async dataUrl=>{
+    const compressed = await compress(dataUrl, 200, .92);
+    const area = card.querySelector('.upload-area');
+    const img = area.querySelector('img');
+
+    if(figsDirHandle){
+      const fname = safeId(key) + '.jpg';
+      try{
+        await writeFileToFigs('icons/' + fname, dataUrlToBlob(compressed));
+        iconStore[key] = 'figs/icons/' + fname;
+        persistIcons();
+        await writeManifestToFigs();
+        img.src = iconStore[key] + '?t=' + Date.now();
+        card.classList.add('has-img'); area.classList.add('has-img');
+        toast('Icon saved to figs/icons/' + fname);
+      }catch(err){
+        iconStore[key] = compressed;
+        persistIcons();
+        img.src = compressed;
+        card.classList.add('has-img'); area.classList.add('has-img');
+        toast('Write failed; saved in browser instead');
+      }
+    } else {
+      iconStore[key] = compressed;
+      persistIcons();
+      img.src = compressed;
+      card.classList.add('has-img'); area.classList.add('has-img');
+      toast('Icon saved in browser. Connect figs/ to persist for GitHub.');
+    }
+    renderAll();
+  });
+}
+
+/* =====================================================================
+   13. UTILITIES
+   ===================================================================== */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){
+  return String(s).replace(/[&"<>']/g, c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;',"'":'&#39;'}[c]));
+}
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2400);
+}
+
+/* =====================================================================
+   14. RENDER ALL + EVENTS
+   ===================================================================== */
+function renderAll(){
+  renderDRTabs();
+  renderChallenges();
+  renderMethods();
+  renderActiveFilters();
+  renderStatus();
+  renderList();
+}
+
+document.getElementById('searchInput').oninput = e=>{
+  state.search = e.target.value;
+  renderActiveFilters(); renderList(); renderStatus();
+};
+document.getElementById('resetChallenges').onclick = ()=>{ state.challenges.clear(); renderAll(); };
+document.getElementById('resetMethods').onclick = ()=>{ state.methods.clear(); renderAll(); };
+document.getElementById('connectFigsBtn').onclick = connectFigsFolder;
+document.getElementById('openIconModal').onclick = ()=>{
+  renderIconModal();
+  document.getElementById('iconModal').classList.add('open');
+};
+document.getElementById('closeIconModal').onclick = ()=>{
+  document.getElementById('iconModal').classList.remove('open');
+  renderAll();
+};
+document.getElementById('iconModal').addEventListener('click', e=>{
+  if(e.target.id==='iconModal'){
+    e.currentTarget.classList.remove('open');
+    renderAll();
+  }
+});
+
+/* =====================================================================
+   15. INIT
+   ===================================================================== */
+(async function init(){
+  await loadManifestFromFigs();
+  renderStats();
+  renderAll();
+  probeMissingAssetsInFigs();
+})();
+</script>
+</body>
+</html>
